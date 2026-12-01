@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>plezy</id>
-    <version>3.0.0-beta2</version>
+    <version>3.0.0-beta3</version>
     <title>Plezy</title>
     <authors>edde746</authors>
     <owners>Thilas</owners>
@@ -35,24 +35,30 @@ Public beta of Plezy 3.0: Plezy rebuilt as a native app on every platform.
 
 **Read before installing:** on Android, Mac and Windows this beta installs over Plezy 2.x and upgrades its data, one way. To go back, uninstall the beta, reinstall 2.x and sign in again.
 
+**Linux packages over beta 1 or 2:** the deb, rpm and pacman packages now carry the beta in their version (3.0.0~beta3), which sorts below the 3.0.0-1 that betas 1 and 2 used. `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`. The final 3.0.0 upgrades all of them.
+
 Install notes, known limitations, how to report bugs and the vote on how 3.0 should ship are in the pinned announcement issue: #3165.
 
 SHA256SUMS lists the checksum of every file.
 
-## Changes since beta 1
+## Changes since beta 2
 
-- TV: library grids use the 2.x sizes again and scroll more smoothly
-- Android TV: Watch Next artwork shows in launchers
-- Windows: starts when Credential Manager is full (#3169)
-- Item menus in a clearer order (#3171)
-- Season chips show watch progress (#3172)
-- Season cards open the show with that season selected
-- iPad: Libraries no longer freezes the app
-- Home: shortcut chips start with Live TV and your libraries
-- Downloads is its own page: a tab on phones, a sidebar entry elsewhere
-- Computers: rows fade at their edges and scroll with the mouse wheel, by dragging, or with ‹ › buttons
-- Mac: one universal build that also runs on Intel Macs
-- Crash reports are now sent to Plezy's own server (bugs.plezy.app)]]></releaseNotes>
+- Linux: the desktop's scale on Wayland and X11, video rendered at the output's own scale, KWin's title bar kept after fullscreen, NVScaler offered only where it works, and a second start says which running copy it went to
+- mpv.conf subtitle lines under mpv's older names (`sub-border-size`, `sub-shadow-color`) win over Plezy's style again (#3192)
+- iPhone: the player's picture fills the whole screen again, including fill mode and ambient lighting (#3198); subtitles move above the controls while paused
+- TV: closing Plezy during an episode's credits ends playback, so the episode counts as watched and Continue Watching moves on; long titles scroll on the focused card; the subtitle search and filter fields keep the keyboard down until you select them
+- Live TV on TV: up/down only bring up the controls; change channel with the remote's channel keys or the new previous/next buttons
+- A play link or a Watch Next tile that starts Plezy now plays instead of stopping on Home
+- After watching an episode, its show's Play button offers the next one
+- The watchlist menu offers Remove for items already on it
+- Jellyfin/Emby: text subtitles stay selectable while transcoding
+- Cropped 4K encodes are labelled 4K
+- iPhone, iPad and Apple TV send their hardware model to Plex servers (#3188)
+- Home's shortcut row leads with Live TV and Watch Together
+- Mac, Windows and Linux: the mouse wheel scrolls only the page; Shift + wheel, or a sideways swipe on a trackpad, scrolls the row under the pointer (#3196)
+- iPhone and iPad: library grids scroll more smoothly
+- Downloads › Episodes shows each episode's own thumbnail and title (#3211)
+- iPhone, iPad, Mac and Apple TV: the progress bar on artwork is white in every theme, so it shows on dark artwork (#3214)]]></releaseNotes>
     <copyright>Copyright © edde746</copyright>
     <tags>plezy foss client plex jellyfin media mpv</tags>
     <projectSourceUrl>https://github.com/edde746/plezy</projectSourceUrl>
