@@ -7,7 +7,7 @@ Package can be verified like this:
 
 1. Go to
 
-   x64: https://github.com/edde746/plezy/releases/download/3.0.0-beta.3/plezy-windows-x64-portable.7z
+   x64: https://github.com/edde746/plezy/releases/download/3.0.0-beta.4/plezy-windows-x64-portable.7z
 
    to download the installer.
 
@@ -15,7 +15,7 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum64: 710955F4AA471E42C457988A4065347F3C5AD5F62A98D14EBCBA00C23273351B
+   checksum64: 9AF627FEA3D8B03E4E1A4924B2C578CAC187EB6292989D2514E67282F4B2BD62
 
 File 'LICENSE.txt' is obtained from:
    https://github.com/edde746/plezy/blob/main/LICENSE
