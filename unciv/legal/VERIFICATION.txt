@@ -7,7 +7,7 @@ Package can be verified like this:
 
 1. Go to
 
-   x64: https://github.com/yairm210/Unciv/releases/download/5.0.4/Unciv-Windows64.zip
+   x64: https://github.com/yairm210/Unciv/releases/download/5.0.5/Unciv-Windows64.zip
 
    to download the installer.
 
@@ -15,7 +15,7 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum64: ABF6AE34EE427693375973F8FFDD3444BA49B8CBC8BCFC4D388897FC4FABC7A5
+   checksum64: 6EE376E53DC87AAE7A696840A49DEC7A6DABBF5C700327F6A3C947AAE400CB53
 
 File 'LICENSE.txt' is obtained from:
    https://github.com/yairm210/Unciv/blob/master/LICENSE
