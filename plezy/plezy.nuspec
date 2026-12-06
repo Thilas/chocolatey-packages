@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>plezy</id>
-    <version>3.0.0-beta4</version>
+    <version>3.0.0-beta5</version>
     <title>Plezy</title>
     <authors>edde746</authors>
     <owners>Thilas</owners>
@@ -37,25 +37,31 @@ Public beta of Plezy 3.0: Plezy rebuilt as a native app on every platform.
 
 **Over beta 3:** the first launch upgrades the app's database (a copy of the old one is kept beside it), so going back to beta 3 afterwards isn't supported.
 
-**Linux packages over beta 1 or 2:** their 3.0.0-1 sorts above this beta's 3.0.0~beta4, so `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`.
+**Linux packages over beta 1 or 2:** their 3.0.0-1 sorts above this beta's 3.0.0~beta5, so `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`.
 
 Install notes, known limitations, how to report bugs and the vote on how 3.0 should ship are in the pinned announcement issue: #3165.
 
 SHA256SUMS lists the checksum of every file.
 
-## Changes since beta 3
+## Changes since beta 4
 
-- Subtitle font: Subtitle Styling › Font picks the subtitle font, from the system's fonts or, on phones, tablets and computers, a font file you add (Add Font File…). Characters the picked font lacks, such as Chinese, Japanese or Korean, are still drawn in the app's own font (#95)
-- Playlist and collection sync rules download the version and quality you pick, and keep the picked version for each item (#2206)
-- Sync rules keep their name after a restart and say Offline while the app is offline
-- Audio and subtitle delay say which way they move: "0.3 s later", "1.2 s earlier" (#1279)
-- Jellyfin: Recap segments get a Skip recap button, under the intro skip setting (#3051)
-- A show's details use the spare width on wide windows, on the Mac and iPad too
-- Android TV and Google TV: player and sidebar buttons no longer flash blank as focus moves
-- Mac, Windows and Linux: library grid cards are sized as in Plezy 2.x
-- Czech translation, by @katzecz (#3202)
-- Windows: Settings › Import Settings no longer stops responding when its file dialog opens; a possible crash when the player closes is fixed
-- mpv updated on every platform]]></releaseNotes>
+- Navigation: Live TV is its own destination, with the guide's time controls in its header; Settings moves to the profile menu beside the sidebar (on phones, the last tab); Home drops its Live TV and Downloads chips
+- Sorting: libraries and every View All page sort with one control; Recently Added's View All opens newest first
+- Cards: row cards match the grid's size, rows whose cards run past the edge offer View All, wide cards stand at least two across, and TV rows fit one more card
+- Home and collections blur the backdrop behind their shelves
+- Item menus open as a sheet on phones, with their groups divided; Rate offers a Favorite switch where that is all the server supports
+- A movie's shelves sit beside its details on wide windows
+- Player: the chapters and queue strip hides again after the remote's last key (#3235); file info shows a single file's details once; quality offers only transcodes below the original's bitrate; ASS subtitles at the bottom stay above the controls
+- Durations show at most two units; episode numbers read S1 E2 everywhere; audio tracks never show "und"
+- Downloads wait for an unreachable server and resume failed files instead of starting over (#3227)
+- Libraries: pressing an episode follows the episode action, so with Play it plays instead of opening its show (#3233)
+- Playlists: TV can move entries up and down in Edit mode; Play and Shuffle hide while editing
+- Apple TV: large libraries no longer freeze the Libraries tab: filters list their values on their own page, showing up to 200 with search for the rest (#3238); Top Shelf shows posters again (#3230); no Cast button
+- Android TV and Apple TV: shelves, panels and the alphabet bar stay clear of the screen's edge
+- iPhone and iPad: flings on Search and Explore no longer stop short; a library scroll that starts slightly sideways no longer slides its tabs; the system search field on iPhone, search results in columns on iPad, and the player's controls stay up while pressed
+- Mac: cards, sidebar rows and controls highlight under the pointer; menus get pointer-sized rows; the View menu lists the sidebar's rows; Manage Libraries reorders by a drag handle
+- Windows: a maximized window stays maximized after leaving fullscreen (#3231)
+- Many smaller layout fixes across detail pages, settings and menus]]></releaseNotes>
     <copyright>Copyright © edde746</copyright>
     <tags>plezy foss client plex jellyfin media mpv</tags>
     <projectSourceUrl>https://github.com/edde746/plezy</projectSourceUrl>
