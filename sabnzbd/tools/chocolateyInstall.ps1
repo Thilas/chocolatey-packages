@@ -7,9 +7,9 @@ $packageArgs = @{
     packageName    = 'sabnzbd'
     softwareName   = 'SABnzbd*'
     fileType       = 'exe'
-    url            = 'https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0RC3/SABnzbd-5.2.0RC3-win-setup.exe'
+    url            = 'https://github.com/sabnzbd/sabnzbd/releases/download/5.2.0RC4/SABnzbd-5.2.0RC4-win-setup.exe'
     silentArgs     = '/S'
-    checksum       = '30ac4dcfe854bcf9ac50c827960f5be7a5a45be99df474e71bff74447facd70c'
+    checksum       = '1e969ada5b5faa602b069eb7f6f53a9000e2055d50566f8a1cd7ce3da8f64f83'
     checksumType   = 'sha256'
     validExitCodes = @(0)
 }
