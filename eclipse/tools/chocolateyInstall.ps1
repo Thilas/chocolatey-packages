@@ -23,11 +23,11 @@ $multiUser = $packageParameters.ContainsKey('Multi-User')
 $packageArgs = @{
     packageName    = 'eclipse'
     url            = ''
-    url64bit       = 'https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-09/R/eclipse-jee-2026-09-R-win32-x86_64.zip&r=1'
+    url64bit       = 'https://www.eclipse.org/downloads/download.php?file=/technology/epp/downloads/release/2026-12/R/eclipse-jee-2026-12-R-win32-x86_64.zip&r=1'
     unzipLocation  = $installationPath
     checksum       = ''
     checksumType   = ''
-    checksum64     = '900190913b98f1aa0db17b13694499c4116d4d20f20973305117c0686975335c'
+    checksum64     = '3fb0e8002155611e154999f7299ed46e126dffdae3abe162a36be850e709efdd'
     checksumType64 = 'sha256'
 }
 # *** Automatically filled ***
