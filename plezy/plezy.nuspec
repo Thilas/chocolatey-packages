@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>plezy</id>
-    <version>3.0.0-beta5</version>
+    <version>3.0.0-beta6</version>
     <title>Plezy</title>
     <authors>edde746</authors>
     <owners>Thilas</owners>
@@ -37,31 +37,103 @@ Public beta of Plezy 3.0: Plezy rebuilt as a native app on every platform.
 
 **Over beta 3:** the first launch upgrades the app's database (a copy of the old one is kept beside it), so going back to beta 3 afterwards isn't supported.
 
-**Linux packages over beta 1 or 2:** their 3.0.0-1 sorts above this beta's 3.0.0~beta5, so `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`.
+**Linux packages over beta 1 or 2:** their 3.0.0-1 sorts above this beta's 3.0.0~beta6, so `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`.
 
 Install notes, known limitations, how to report bugs and the vote on how 3.0 should ship are in the pinned announcement issue: #3165.
 
 SHA256SUMS lists the checksum of every file.
 
-## Changes since beta 4
+## Changes since beta 5
 
-- Navigation: Live TV is its own destination, with the guide's time controls in its header; Settings moves to the profile menu beside the sidebar (on phones, the last tab); Home drops its Live TV and Downloads chips
-- Sorting: libraries and every View All page sort with one control; Recently Added's View All opens newest first
-- Cards: row cards match the grid's size, rows whose cards run past the edge offer View All, wide cards stand at least two across, and TV rows fit one more card
-- Home and collections blur the backdrop behind their shelves
-- Item menus open as a sheet on phones, with their groups divided; Rate offers a Favorite switch where that is all the server supports
-- A movie's shelves sit beside its details on wide windows
-- Player: the chapters and queue strip hides again after the remote's last key (#3235); file info shows a single file's details once; quality offers only transcodes below the original's bitrate; ASS subtitles at the bottom stay above the controls
-- Durations show at most two units; episode numbers read S1 E2 everywhere; audio tracks never show "und"
-- Downloads wait for an unreachable server and resume failed files instead of starting over (#3227)
-- Libraries: pressing an episode follows the episode action, so with Play it plays instead of opening its show (#3233)
-- Playlists: TV can move entries up and down in Edit mode; Play and Shuffle hide while editing
-- Apple TV: large libraries no longer freeze the Libraries tab: filters list their values on their own page, showing up to 200 with search for the rest (#3238); Top Shelf shows posters again (#3230); no Cast button
-- Android TV and Apple TV: shelves, panels and the alphabet bar stay clear of the screen's edge
-- iPhone and iPad: flings on Search and Explore no longer stop short; a library scroll that starts slightly sideways no longer slides its tabs; the system search field on iPhone, search results in columns on iPad, and the player's controls stay up while pressed
-- Mac: cards, sidebar rows and controls highlight under the pointer; menus get pointer-sized rows; the View menu lists the sidebar's rows; Manage Libraries reorders by a drag handle
-- Windows: a maximized window stays maximized after leaving fullscreen (#3231)
-- Many smaller layout fixes across detail pages, settings and menus]]></releaseNotes>
+- Screens no longer shift as they load: Home, show and movie pages, Libraries, Settings, playlists, dialogs and menus appear in their final layout instead of moving as data arrives
+- Navigation: the sidebar and tab bar show Live TV and your profile from the first frame
+- Show pages: on wide windows the episode list grows with the window
+- iPhone: detail pages name themselves in the system navigation bar as you scroll, like Settings; on devices with a side status bar the title stays in the page, so scrolling past it no longer jumps or sticks; holding a row near the screen's edge opens its menu instead of playing it
+- Item menus: Show Link, File Info, Play Version and Delete open at once and load in place; the link sheet's Copy button keeps its size; an entry picked while an earlier one is still waiting on the server (Edit right after Mark as Watched) now runs instead of doing nothing
+- Home: marking an episode watched updates its show's unwatched count (thanks @agentxan); marking a Continue Watching row shared by two servers marks it on both; Home shows an error with Retry when every server fails
+- Add to › Collection works for Jellyfin and Emby items
+- Jellyfin home videos get a movie's actions, including Download (#3240)
+- Emby: detected intros and credits can be skipped (#3104); Next Up keeps every show in progress (#3105)
+- Player: keeps playing in the background while an external screen shows the video (#3244); opening a file shows its real progress (#3128); MP4s with many tracks open (#3245)
+- Apple TV: Play gets focus as soon as a detail page opens, the page header no longer flickers when a sheet closes, and Play Version opens its list in about a second
+- Android TV: Libraries keeps its header and focus steady while loading; Seerr pages keep focus while they load
+- Mac: right-click opens the menu of the item under the pointer
+- Desktop: a row's highlight returns as soon as its menu closes
+- Offline: the profile item shows an offline mark and its menu starts with Reconnect, instead of a bar that pushed the page down; going offline or back online switches the screen in one step, keeping each screen's place
+- Live TV guide: the now line is drawn over the programmes, as one line across all channels (#3255)
+- Linux: HDR video on a non-HDR screen is tone-mapped to the standard reference white, fixing bright midtones and highlight artifacts on GNOME (#3123, thanks @nataloko)
+- Home, the sidebar and the tab bar launch in their final shape on iPhone, iPad and Mac
+- Large server answers are turned into rows off the main thread on every server type, so Home scrolls smoothly while it loads (thanks @altheus)
+- Slow servers: Mark as Watched shows the new state as soon as you pick it and puts it back if the server refuses; a library's Shuffle or folder Play shows a loading prompt you can cancel; show and movie pages bring in their action row whole once its buttons are known; Download spins from the moment you pick it, and pressing it again while it is still queueing says so; switching profile shows its progress from any screen; Live TV recording, cancel and delete show their wait and say when they fail; playing an artist or album opens the player at once while its tracks load; cancelling a server task shows it as cancelling and says when the server refuses
+- Plex: an outage at plex.tv no longer hides your Plex servers; the app keeps using the ones it already knows
+- Linux: subtitle fonts and downloaded subtitles are kept in your user cache folder
+- Jellyfin and Emby: movies split across several files play every part in order, and resume in the part you stopped in (#2825)
+- Plex Live TV: servers with more than one tuner or DVR show every channel (#2917)
+- Seerr: requests and other changes work on servers with CSRF protection on (#2726)
+- Windows and Linux: audio passthrough is only offered when the output device takes it, and no longer keeps the device to itself when it plays PCM, so Windows spatial sound works (#3043, #2136)
+- Match content resolution: SD video switches to a 720p or larger mode, fixing missing audio on some TVs, and a frame-rate match may pick a larger mode (#3006)
+- Sign-in: a server that refuses your sign-in while you browse is marked as needing sign-in again, and its screens say so instead of "Unable to load"
+- Offline: messages tell a device with no network from a server that can't be reached
+- Live TV: a guide or show schedule that fails to load shows an error with Retry instead of an empty guide
+- Settings: a setting, rating or account preference that fails to save says so
+- Item menus: removing from Continue Watching or deleting takes the card away at once and puts it back if the server refuses; adding to a playlist or collection shows its progress
+- Downloads: watch changes made offline that the server keeps refusing, and sync rules that keep failing, are listed under Sync rules with Retry and Discard
+- Subtitles follow the system caption style (size, colours, edges, font) while system captions are on and you haven't changed the subtitle look in the app
+- Accessibility: on Windows and Linux the app follows the system's reduced motion, text size and running screen reader, and Windows screen readers can reach its controls; on iPhone the player's options button and the Downloads tab menu read as themselves instead of their whole row
+- Translations: episode codes and country names follow the app language
+- iPhone and iPad: View all and Explore rows scroll without hitches
+- Linux AppImage: beta builds update to newer betas
+- Settings › About links to the privacy policy
+- Player: when a file can't be decoded the player says so and offers Try transcoding; when the server drops mid-stream it says "Lost connection to the server. Retrying…" and picks up where it stopped within seconds of the server coming back
+- Show and movie pages: a page that fails to load says why (offline, server not connected, sign-in expired, removed) with Retry; a page opened from a card says when the rest of its details failed, with Retry
+- Downloads: folder and file names are short and readable and stay inside the downloads folder (#2844, #1858, #2348); on Android TV the download location offers your storage volumes instead of a folder picker that can't open; Retry and Resume on a download whose server can't be reached say so
+- Android TV and Apple TV: a long artist bio or movie and show overview opens in a side panel you scroll with Up/Down, and Back closes it (#1644)
+- External players on Android, iPhone and iPad: the position and watched state come back even if the system closed Plezy while the other player ran
+- Language: a System choice follows the device language, and English keeps your region's date format
+- Libraries: the Filters list stays fast with tens of thousands of values instead of freezing (or closing the app on Android TV)
+- Jellyfin 10.9 or newer is required; adding an older server says so
+- Accessibility: Search says how many results it found, or that none or the search failed; sign-in fields say what they need; error text and field borders have more contrast
+- Apple: requests to fixed services (Trakt, TMDB and others) only use secure connections; your own servers are unchanged
+- Windows: media controls show artwork from servers with their own certificates
+- Linux: without a keyring, Settings › About says where sign-ins are stored unencrypted
+- Plex: Retry on the sign-in code starts a new code at once
+- Profiles: a failed profile switch, log out, connection removal, new profile or profile edit says so; a Plex Home switch plex.tv refuses asks you to sign in to Plex again
+- mpv.conf is read by mpv itself: profiles with conditions (not on iPhone, iPad and Apple TV), flag lines, inline comments and several shader lines all work, and the app's shader presets keep yours (#2407, #2408); `.hook` shaders can be imported; punctuation in right-to-left text subtitles (Hebrew, Arabic) sits on the correct side (#2280, #3205)
+- Libraries: a page of a library that fails to load says so with Retry instead of placeholders that never fill, and the app stops asking the server again on its own; Filters says when it couldn't load, with Retry
+- Home: a server that fails while others load is named above the rows with Retry, and a Home that fails to load says why
+- Music: a track that can't play says so from any screen; the queue stays, with Retry in the mini player and Now Playing, instead of the whole queue being dropped
+- iPhone with large text: the player's title and times grow past the first accessibility size, the show or movie title grows with your text size, and the audio and subtitle line wraps instead of disappearing
+- Jellyfin and Emby: .strm items that point at a web stream play it directly, as the official apps do (#2574); a show's season shows its own special features under its episodes (#2403)
+- Translations: counts use each language's plural forms ("1 episode", not "1 episodes"); number settings say the allowed range instead of a garbled sentence; the sync message names the show and how many episodes it got; bitrates, sizes, speeds, percentages, durations and decimals follow the app language everywhere (playback info, quality choices, downloads, Watch Together, sleep timer); every string new in this beta is translated
+- Accessibility: with a screen reader on, the video in the player reads its title instead of a button that did nothing; with Switch Access or Voice Access the controls stay up, and Android's "Time to take action" is respected; on iPhone a two-finger double tap plays or pauses
+- Android TV: Now Playing no longer floods accessibility services while music plays, which also kept other apps' accessibility tools from reading the screen
+- Jellyfin and Emby: logging out or removing a connection signs the device out on the server
+- After closing the player, the show page and Home offer the next episode as soon as the server has the final position; marking watched, starting a download, a watchlist change or a playlist edit made just before leaving a page still goes through
+- Watched state follows each server's own rule (Plex's "mark as played at" setting and credits, Jellyfin and Emby's resume percentages and minimum length), so the app and the server agree; offline plays sync to Jellyfin and Emby without adding a play or moving "last played" to the sync time
+- Downloads: seek previews work offline for downloaded items (#1731)
+- iPhone: the ⋯ menu on an episode row, and the ⋯ and Sort & Filter buttons in Libraries, take presses across their whole touch area instead of missing or playing the episode by mistake
+- Large playlists open and scroll smoothly: rows are built once as pages arrive (two thirds less main-thread work on a 5,000-entry playlist)
+- Player: the seek bubble no longer shows a stray "0:00" next to the time at the start of a drag, and keeps one width throughout; Home's shortcut row shows as soon as the libraries are known (or no server is online) instead of after a fixed wait, and at once when you come back to Home
+- Sorting by title follows your language's alphabet (Ä next to A, not after Z); Emby's letter bar shows the library's own initials, so Cyrillic and other scripts can be jumped to; guide and filter searches ignore case and accents
+- TV show pages: moving between episodes takes half the work, so long seasons scroll without stutter; movie pages show their audio and subtitle line sooner, with one request fewer to the server
+- With your device's captions switch on (Android Caption preferences, Apple Subtitles & Captioning), playback picks a full subtitle track, SDH first, even when your subtitle mode is set to none
+- Android music: the notification and lock-screen controls no longer update every second during steady play; they update on track changes, seeks and pauses, saving battery
+- Plex: the app checks a server's identity before sending your sign-in to it, and only falls back to an unencrypted address after the encrypted ones fail, so a shared server's LAN address on your own network no longer receives your token in the clear
+- The player now checks HTTPS certificates on media streams, as the rest of the app already did; servers with their own certificate authority keep working once the app has connected to them
+- iPhone, iPad and Mac: starting a Plex stream that the server converts (a lower quality, or a format the device can't play) no longer crashes the app
+- Privacy: the Crash Reporting switch says what a report holds and what is removed first; Discord Rich Presence uploads a poster only while it is on, and only catalog art (a movie's poster, a show's poster, album art), never an episode's own frame; the privacy policy is updated to match
+- Plex Home: after switching to another Home user, watchlist, Discover, Live TV favorites and other plex.tv features use that user's account instead of the admin's
+- Plex: changing the audio track now switches subtitles the way Plex's own apps do, following your account's subtitle settings (for example, forced English subtitles with English audio, full English subtitles with German audio); a subtitle you picked yourself stays (#3239)
+- Jellyfin and Emby: Original quality plays high-bitrate files directly instead of hitting the server's 8 Mbps default; capped qualities (for example 1080p) now get a downscaled stream instead of the full 4K file; AVI, MPEG, WMV and FLV files play directly; direct plays report to the server under the session it gave them
+- Plex: when the server refuses a direct play for lack of bandwidth, the player offers to play it transcoded instead of showing a generic error; streams started away from home tell the server so, letting it apply its remote quality limits
+- While the server converts a video, the subtitle menu lists the server's subtitles and switching between them works, on Plex, Jellyfin, Emby and Live TV; on Plex, changing the audio track there also follows your account's subtitle settings
+- Android: the app's database is prepared off the main thread at start, so starts after an update are smoother, and a database that can't be opened shows the start-up error screen with Retry instead of closing the app
+- iPhone: Search's field no longer shows at the top of Settings; Settings names itself in its page as on iPad and Mac
+- Android TV: a show's episode row no longer slides under the navigation icons; in playlist Edit, Move up and Move down name the episode, not its show (also the Apple TV move handle)
+- Going offline no longer closes the player: a stream keeps playing from what it has loaded, and the app switches to Downloads once you close it; progress from that stream is kept and sent when the server is back
+- The player's TLS library is updated to OpenSSL 4.0.4 on every platform that uses it (Apple moves up from 3.3.5, which no longer gets security fixes)
+- Android player: while a stream stalls, the loading spinner shows inside the play/pause button instead of on top of it
+- Plex: a server that went offline is checked again every few seconds, as Jellyfin and Emby servers already were, so the app and a stalled stream pick it up again as soon as it answers]]></releaseNotes>
     <copyright>Copyright © edde746</copyright>
     <tags>plezy foss client plex jellyfin media mpv</tags>
     <projectSourceUrl>https://github.com/edde746/plezy</projectSourceUrl>
