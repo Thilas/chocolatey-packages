@@ -7,7 +7,7 @@ $packageArgs = @{
     packageName    = 'procexp'
     url            = 'https://download.sysinternals.com/files/ProcessExplorer.zip'
     unzipLocation  = $toolsDir
-    checksum       = '22551d0181dde6cb6af1bc134a190d867d883673f9c35c33039e4e8f9ac75df1'
+    checksum       = '6de3a2e79344720eadb5751817d5eaa35b8fdd5541fbc25e08f21f69e3884a22'
     checksumType   = 'sha256'
     validExitCodes = @(0)
 }
