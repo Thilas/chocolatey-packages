@@ -7,7 +7,7 @@ $packageArgs = @{
     packageName    = 'procmon'
     url            = 'https://download.sysinternals.com/files/ProcessMonitor.zip'
     unzipLocation  = $toolsDir
-    checksum       = '97330813853e0e514a11ee16a47d4c6fe90148fae834649839afb30487cc8b0b'
+    checksum       = 'f4156a80f127f65d40decdcedc7c50720f7bdbc9f81dce34e3a2f8d9737b561f'
     checksumType   = 'sha256'
     validExitCodes = @(0)
 }
