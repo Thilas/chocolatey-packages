@@ -7,7 +7,7 @@ Package can be verified like this:
 
 1. Go to
 
-   x64: https://github.com/icsharpcode/ILSpy/releases/download/v11.2/ILSpy_windows_11.2.0.10050-x64.zip
+   x64: https://github.com/icsharpcode/ILSpy/releases/download/v11.3/ILSpy_windows_11.3.0.10298-x64.zip
 
    to download the installer.
 
@@ -15,7 +15,7 @@ Package can be verified like this:
    - Use powershell function 'Get-FileHash'
    - Use Chocolatey utility 'checksum.exe'
 
-   checksum64: 828CF2796E35FFB2F3B56E9736A4C8A711520DDE3F781A7BF47CB460C17DB980
+   checksum64: DC61DEA1BC2569416500EF4C2D005D583B41B95388C093446A9DDDB2F2EEACD3
 
 File 'LICENSE.txt' is obtained from:
    https://github.com/icsharpcode/ILSpy/blob/master/doc/license.txt

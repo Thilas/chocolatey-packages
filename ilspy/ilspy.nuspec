@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>ilspy</id>
-    <version>11.2.0</version>
+    <version>11.3.0</version>
     <title>ILSpy</title>
     <authors>SharpDevelop Team</authors>
     <owners>Thilas</owners>
@@ -26,99 +26,61 @@
     <summary>ILSpy is the open-source .NET assembly browser and decompiler.</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/icsharpcode/ILSpy/releases)
 
-In this point release, we kept focussing on improving decompilation accuracy and performance (raw performance as well as memory usage) across the board. This is why again a lot of work went in the category Testing / Infrastructure.
+The focus of this release was security fixes which were reported by [OSS Scanner](https://github.com/anthropics/oss-scanner). We prioritized issues that surfaced in ILSpy/ilspycmd itself. 
 
-One major performance win to point out is that we now ship `ilspycmd` with native AOT packages for linux-x64 and win-x64. Measured on win-x64 against the same 3 MB input (`ICSharpCode.Decompiler.dll`), medians of five runs:
-
-| Call shape | managed tool | AOT package |
-|---|---|---|
-| `--version` | 219 ms | 45 ms |
-| `-l c` (list classes) | 384 ms | 93 ms |
-| `--type` one large class | 1,446 ms | 199 ms |
-| `--type` one small class | 1,797 ms | 315 ms |
-| `-p` whole project (881 files) | 6.3 s | 2.9 s |
-
-For an agent loop that spawns ilspycmd per question that is a 4x to 7x reduction per call! 
+We want to emphasize that IF you are working with potentially-malicious code, DO NOT use whole-project decompilation on Windows, not even a virtual machine. Use a throw-away non-Windows VM. Don't open the result in an IDE that might execute malicious payloads (eg via Roslyn). Also, don't recompile, not even a single-file result.
 
 # New Features
 
-* PR #4248: Add a search box to the Options tab
-* PR #4241: Add opt-in RID-specific and Native AOT packages for ilspycmd
-* PR #4197: Add cross-platform PDB dumping to ilspycmd
+* PR #4304: Support package XML and PDB sidecars
+
+# User Interface
+
+* PR #4308: Add highlighted collapsed-fold tooltips
 
 # Enhancements
 
-* PR #4268: Native AOT fidelity follow-up: resolver lookup, culture independence, gate coverage
-* PR #4259: Native AOT fidelity for the ICSharpCode.Decompiler package
-* PR #4256: Make ilspycmd -il honor the --type and --member selection
-* PR #4247: Report ilspycmd usage mistakes instead of crashing
-* PR #4236: Transform `value.<Clone>$()` into `value with {}` even if there are no initializers
-* PR #4222: Improved decompilation support for VB.NET closures
-* PR #4201: Rewrite VB WithEvents WinForms initialization
-* PR #4160: Decide extension method syntax in CallBuilder
-* PR #4188: Detect generated closure cache types
-* PR #4185: Handle required members on record copy constructors
-* PR #4179: Include member context in decompilation error comments
-* PR #4171: Recognize metadata property backing fields
+* PR #4310: Declare the libssl 3 dependency in the Linux deb and rpm packages
+* PR #4309: Extend Linux packaging: future ICU releases, linux-arm64, AppImage
+* PR #4271: Reuse the type system closure for WPF project export
+
+# Documentation
+
+* PR #4263: Add a Software Bill of Behavior for the ilspycmd container image
 
 # Testing / Infrastructure
 
-* PR #4285: Fix decompdiff platform reference staging
-* PR #4283: Improve Debug Steps and decompdiff workflows
-* PR #4276: nugetfuzz: add parallelization + report caught exceptions
-* PR #4274: Migrate ILSpy.sln to the SLNX solution format
-* PR #4269: Cut the ILSpy.Tests wall clock: cheap fixtures, dead waits, duplicate tests, and process sharding
-* PR #4261: Keep tests off the network unless a toolset download is actually needed
-* PR #4255: Add top 500 NuGet package list
-* PR #4254: Reenable LiftedOperators tests
-* PR #4230: Add allocation trace viewer
-* PR #4240: Use local .NET Framework assemblies in nugetfuzz
-* PR #4235: Fallback from unsupported netcoreapp assets in nugetfuzz
-* PR #4205: Clean up package restore (Diasymreader)
-* PR #4187: Let decompdiff reports use full width
-* PR #4184: Separate obfuscated names in nugetfuzz
-* PR #4183: Stream nugetfuzz HTML report generation
-* PR #4177: Index NuGet assemblies by contained name in decompdiff
+* PR #4444: Fix flaky FileNamesInSettingsFileTests in Release builds
+* PR #4423: Avoid file cleanup race in module resolution test
+* PR #4366: Update to Avalonia 12.2.0 and adopt the property source generator
+* PR #4360: Add fresh worktree preparation script
+* PR #4355: Keep the Ctrl+A delete test at the four assemblies it opens
+* PR #4350: Improve corpus downloads and decompdiff progress
+* PR #4345: Mark repo-root and BuildTools PowerShell scripts executable
+* PR #4303: Pin the ilspycmd command-line contract before switching parsers
+* PR #4302: Migrate Installer to slnx
+* PR #4301: Pin GitHub Actions
 
 # Contributions
 
-* PR #4253: Fix #3702: Don't rewrite GetValueOrDefault() to == true in ?. chains — @dualfroz, thank you!
-* PR #4251: Fix #4017: Look through LdObjIfRef on the operand of await — @dualfroz, thank you!
-* PR #4231: Fix #4135: Keep bool-to-int conditional in its local — @dualfroz, thank you!
-* PR #4216: Add option to highlight usages of the symbol at the caret — @pieroviano, thank you!
-* PR #4228: Fix #4153: keep foreach when a named argument inlines the loop variable — @LiquidSnake0, thank you!
-* PR #4232: Fix #4137: Keep nint in conditionals with mixed native int branches — @dualfroz, thank you!
-
-# Performance
-
-* PR #4266: Start the startup warm-ups before Avalonia's setup
-* PR #3963: Substring optimizations: eliminate hot-path allocations (audit top 8)
-* PR #4229: Avoid cloning settings for every method
-* PR #4164: Coalesce the global command re-query
-* PR #4157: Coalesce the assembly tree's selection and removal fan-out
+* PR #4353: Fix #4295: Don't crash on a record whose base record is unresolved — @menes97, thank you!
+* PR #4292: Fix #4019: Recognize with expressions whose initializer awaits — @dualfroz, thank you!
+* PR #4297: Fix ldftn decompilation throwing an exception for instance accessors — @ds5678, thank you!
 
 # Bug Fixes
 
-* PR #4286: Apply type transformations to fake member signatures
-* PR #4288: Fix exceptions on obfuscated code
-* PR #4250: Fix #4245: Ignore find-panel clicks when resolving reference clicks
-* PR #4249: Fix #4246: Scope prefixes no longer leak into search keywords
-* PR #4225: Fix #2829: Emit continue for leave through try-finally
-* PR #4223: Fix ResXResourceWriter empty output and type names
-* PR #4220: Fix #3180: avoid invalid null-conditional extension calls
-* PR #4206: Fix startup binding errors and background load sweep failure
-* PR #4204: Keep package entry selections decompilable
-* PR #4202: Fix mixed array initializers
-* PR #4200: Reserve captured local names in declaring scope
-* PR #4194: Fix UTF-8 literal span initializers
-* PR #4181: Ignore missing runtime files in XML doc ref-pack lookup
-* PR #4163: Ignore detached tree rows when showing selection
-* PR #4178: Handle expression-tree null conversions
-* PR #4182: Fix #4180: Parenthesize negated negative constants
-* PR #4165: Do not apply cancelled decompilation output
+* PR #4447: Fix #4445: VS add-in: COMException RPC_E_WRONG_THREAD crashes Visual Studio
+* PR #4440: Fix #4435: Plugin submenus, parameter bindings and failing context-menu entries
+* PR #4434: Fix #4430: Load plugin command icons from the plugin's resources
+* PR #4354: Fix #4349: avoid folding user delegate initialization
+* PR #4359: Fix type system cache publication
+* PR #4340: Support with expression precedence
+* PR #4317: Fix #4312: Preserve out assignments during conditional expansion
+* PR #4318: Fix nested local function closure references
+* PR #4299: Fix generated Portable PDB import scopes
+* PR #4296: Harden malformed metadata handling
 
-
-For a full list of changes click [here](https://github.com/icsharpcode/ILSpy/compare/v11.1...v11.2).
+For a full list of changes click [here](https://github.com/icsharpcode/ILSpy/compare/v11.2...v11.3).
 
 This release is based on [.NET 10.0](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Please make sure that you have it installed on your machine beforehand.
 
