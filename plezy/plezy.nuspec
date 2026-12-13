@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>plezy</id>
-    <version>3.0.0-beta7</version>
+    <version>3.0.0-beta8</version>
     <title>Plezy</title>
     <authors>edde746</authors>
     <owners>Thilas</owners>
@@ -37,20 +37,38 @@ Public beta of Plezy 3.0: Plezy rebuilt as a native app on every platform.
 
 **Over beta 3:** the first launch upgrades the app's database (a copy of the old one is kept beside it), so going back to beta 3 afterwards isn't supported.
 
-**Linux packages over beta 1 or 2:** their 3.0.0-1 sorts above this beta's 3.0.0~beta7, so `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`.
+**Linux packages over beta 1 or 2:** their 3.0.0-1 sorts above this beta's 3.0.0~beta8, so `apt install ./plezy-linux-x64.deb` and `pacman -U` install it as a downgrade; with rpm use `sudo dnf downgrade ./plezy-linux-x64.rpm`.
 
 Install notes, known limitations, how to report bugs and the vote on how 3.0 should ship are in the pinned announcement issue: #3165.
 
 SHA256SUMS lists the checksum of every file.
 
-## Changes since beta 6
+## Changes since beta 7
 
-- Linux: video is drawn with mpv's current renderer (gpu-next), as on Windows and in mpv itself, so HDR on a non-HDR screen is no longer too dark and contrasty and matches mpv's own tone mapping; mpv.conf options for that renderer now work on Linux too (#3123)
-- Plex: a paused stream that the server converts, left long enough for the server to end its session (for example with the phone locked), starts a new conversion at the same position when you press Play, instead of buffering forever or jumping to the end and closing (#3268)
-- Apple TV: the remote works like Apple's own player: clicking left/right skips back/forward (no more accidental scrub or chapter jump), holding left/right rewinds or fast-forwards and keeps going (click again for 2, 3, 4), swiping on the timeline scrubs, and Down opens chapters and info
-- Up next: any input while it counts down (a tap, click, key, remote press or opening a menu) stops the countdown and cancels auto-play for that file; the button stays to play the next episode (#3276)
-- Linux: file dialogs open attached to Plezy's window on Wayland too, and file type filters ignore case
-- macOS: an `audio-device` line in your mpv.conf now wins over the device picked in Plezy's settings]]></releaseNotes>
+- Playing a movie or episode uses the version you last picked for it (or its show), the one the details page shows
+- Picking another version of a Plex movie in the player no longer stops playback with an error
+- A failed quality or version switch goes back to what was playing, and the next episode keeps the quality from before
+- Shuffling a show no longer makes a different movie you play afterwards start from the beginning
+- iPhone/iPad/Apple TV/Mac: changing speed after seeking no longer jumps back to where you seeked
+- "Open videos in another app" now opens movies and episodes in that app, from where you left off (the right part of a multi-part download too)
+- External player: what you watched there is no longer lost if Android closes Plezy in the meantime, and is saved to the profile that started it
+- Android: opening a plezy:// link that hit a startup error now opens it after Retry
+- Playlists that list the same video or track twice start at the copy you tapped
+- Music: leaving a playlist while its first track loads no longer leaves the player spinning; adding to an empty queue stays paused even if the first track fails; a failed music cast says so on the sending device
+- Live TV: casting after switching channels sends the channel you're watching; favoriting a channel only saves to that channel's server; Plex recordings in progress show as recording
+- Plex collections, playlists and folders on a server that's offline no longer open on another server
+- Watch Together: coming back to the app follows what the host picked meanwhile, a host stop closes your player even while you were away, and subtitle jumps (previous/next line) stay in sync
+- Apple: reopening a text filter shows its text and match mode instead of clearing it
+- Libraries: changing the grouping again before the first change finishes no longer saves the first one's sort order
+- Downloads: cancelling a multi-part download removes the parts already saved; a file the system refuses to delete says so and stays in the list instead of being forgotten; downloads in your own folder keep working after upgrading
+- Marking something watched online is no longer undone by an older mark queued while offline
+- Jellyfin: a metadata edit is not saved when Plezy can't read the item fresh first, instead of overwriting others' changes
+- Trakt/other trackers: watchlist buttons follow an account you reconnect while a details page is open
+- External player: when it doesn't start (for example, the app isn't installed) Plezy says why, then plays in the app
+- Live TV: the order you give favourites from different servers is kept on this device
+- Detail page: the season row lines up with the rest of the page instead of sitting close to the screen edge; on Apple TV the episode row opens with the previous episode in view
+- Apple TV: on a show's page, moving down to the episodes keeps the show's logo in view, and moving back up to Play returns the page to the top
+- Android TV and Android 11 or earlier: an app such as Button Mapper that runs as an accessibility service no longer keeps the player's controls on screen (#3284)]]></releaseNotes>
     <copyright>Copyright © edde746</copyright>
     <tags>plezy foss client plex jellyfin media mpv</tags>
     <projectSourceUrl>https://github.com/edde746/plezy</projectSourceUrl>
