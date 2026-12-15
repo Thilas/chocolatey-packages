@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>sabnzbd</id>
-    <version>5.2.0-RC4</version>
+    <version>5.2.0</version>
     <title>SABnzbd</title>
     <authors>The SABnzbd-team</authors>
     <owners>Thilas</owners>
@@ -32,11 +32,11 @@ SABnzbd is an open-source cross-platform binary newsreader written in Python. It
     <summary>Free and easy binary newsreader</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/sabnzbd/sabnzbd/releases)
 
-Release Notes - SABnzbd 5.2.0 Release Candidate 4
+Release Notes - SABnzbd 5.2.0
 =========================================================
 
-This is the last release candidate of version 5.2.0, containing several
-major improvements to the core download and post-processing handling.
+This release of SABnzbd contains several major improvements to the
+core download and post-processing handling.
 Additionally, several vulnerabilities were fixed. This also required extra
 restrictions and the removal of some functionality for security reasons.
 
@@ -92,6 +92,7 @@ restrictions and the removal of some functionality for security reasons.
 * Deobfuscation of some sets of RAR files would be skipped.
 * Quota exceeded responses from news servers would be misinterpreted.
 * Downloads with missing articles and no par2 would not be marked as failed.
+* Removed optional `orjson` package due to lack of response on recent CVE.
 * macOS: Tray icon would not show on macOS 27.
 * macOS: Downloads could be unpacked twice due to different Unicode handling.
 
