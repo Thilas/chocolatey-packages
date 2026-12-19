@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>unciv</id>
-    <version>5.0.7</version>
+    <version>5.0.8</version>
     <title>Unciv</title>
     <authors>yairm210</authors>
     <owners>Thilas</owners>
@@ -18,31 +18,24 @@ Build your civilization, research technologies, expand your cities and defeat yo
     <summary>Civ V remake for Android &amp; Desktop</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/yairm210/Unciv/releases)
 
-## 5.0.7
+## 5.0.8
 
-Besiege promotion only applies combat bonus when attacking a city - By FoxFLANG (new contributor!)
+International projects - By O-spin
 
-Many small LLM changes - By Qualia-Li 
-
-Copy the offers when cloning a trade, so Retry Upload no longer shortens trades - By alphaNumericEntity
-
-CPU performance improvements - By christophermancini 
-
-Keep idle units with movement left selected after an action - By ibrahim-iqbal
-
-Fix main menu map ignoring easter egg setting - By unciv-loof
-
-By mami52 (new contributor!):
-- Fix chat messages landing in the wrong game's chat
-- Keep intentionally empty translations when writing language files
+By christophermancini:
+- fix AI exploration at map edges 
+- CPU performance improvement 
 
 By Kilo-cy:
-- Allow automated workers to clear fallout without replacing improvements 
-- Fix notification scroll range after panel size changes 
+- Let players defer incoming trade requests until they use Next Turn
+- Resize top bar when the selected civilization changes
+
+Trigger triggerable uniques from city-state friend/ally bonuses - By sanketpatel32
+
+Minor LLM changes - By Qualia-Li
 
 By SomeTroglodyte:
-- Refactor 'renameOrMove', more cooperative autosave 
-- Drop SaveLocationTest stdout from successful runs]]></releaseNotes>
+- AI buys more tiles if it has tons of gold]]></releaseNotes>
     <copyright>Copyright © yairm210</copyright>
     <tags>unciv foss 2D 4X civ civilization moddable</tags>
     <projectSourceUrl>https://github.com/yairm210/Unciv</projectSourceUrl>
