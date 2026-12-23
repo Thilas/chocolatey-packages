@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>unciv</id>
-    <version>5.0.8</version>
+    <version>5.0.9</version>
     <title>Unciv</title>
     <authors>yairm210</authors>
     <owners>Thilas</owners>
@@ -18,24 +18,23 @@ Build your civilization, research technologies, expand your cities and defeat yo
     <summary>Civ V remake for Android &amp; Desktop</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/yairm210/Unciv/releases)
 
-## 5.0.8
+## 5.0.9
 
-International projects - By O-spin
+AI automated workers travel to distant own-city tiles and understaffed cities - By christophermancini
 
-By christophermancini:
-- fix AI exploration at map edges 
-- CPU performance improvement 
+AI picks pantheon when founding without it - By ssamt
 
-By Kilo-cy:
-- Let players defer incoming trade requests until they use Next Turn
-- Resize top bar when the selected civilization changes
+Fix stale city-state friend bonuses after influence changes - By sanketpatel32
 
-Trigger triggerable uniques from city-state friend/ally bonuses - By sanketpatel32
+Fix extra ranged attack being evaded when defender withdraws - By yyh9527J (new contributor!)
 
-Minor LLM changes - By Qualia-Li
+Keep the Victory screen reachable from the turn counter with the Long Count - By ibrahim-iqbal
 
-By SomeTroglodyte:
-- AI buys more tiles if it has tons of gold]]></releaseNotes>
+Modding: Generic city filter that converts all 'basic' filters to 'in X cities'
+
+LLM fixes - By Qualia-Li
+
+Web version fixes - By YosefLm]]></releaseNotes>
     <copyright>Copyright © yairm210</copyright>
     <tags>unciv foss 2D 4X civ civilization moddable</tags>
     <projectSourceUrl>https://github.com/yairm210/Unciv</projectSourceUrl>
