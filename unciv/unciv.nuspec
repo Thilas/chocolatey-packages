@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>unciv</id>
-    <version>5.0.9</version>
+    <version>5.0.10</version>
     <title>Unciv</title>
     <authors>yairm210</authors>
     <owners>Thilas</owners>
@@ -18,23 +18,22 @@ Build your civilization, research technologies, expand your cities and defeat yo
     <summary>Civ V remake for Android &amp; Desktop</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/yairm210/Unciv/releases)
 
-## 5.0.9
+## 5.0.10
 
-AI automated workers travel to distant own-city tiles and understaffed cities - By christophermancini
+CPU performance improvements
 
-AI picks pantheon when founding without it - By ssamt
+Modding: 
+- Added 'Fortified' mapUnitFilter
+- Split cityFilter from inCityFilter 
+- Mods downloaded from a side-branch retain that branch on update
+- Added 'Every [mapUnitFilter] unit within [X] tiles' as target for unit trigger uniques
+- Civilopedia search finds 'this text but with diacritics'
 
-Fix stale city-state friend bonuses after influence changes - By sanketpatel32
+International project bug fixes - By O-spin
 
-Fix extra ranged attack being evaded when defender withdraws - By yyh9527J (new contributor!)
+Screen reader support background work - By YuanchengLi2 (new contributor!)
 
-Keep the Victory screen reachable from the turn counter with the Long Count - By ibrahim-iqbal
-
-Modding: Generic city filter that converts all 'basic' filters to 'in X cities'
-
-LLM fixes - By Qualia-Li
-
-Web version fixes - By YosefLm]]></releaseNotes>
+Civilopedia cleanup - By SomeTroglodyte]]></releaseNotes>
     <copyright>Copyright © yairm210</copyright>
     <tags>unciv foss 2D 4X civ civilization moddable</tags>
     <projectSourceUrl>https://github.com/yairm210/Unciv</projectSourceUrl>
