@@ -8,9 +8,9 @@ $packageArgs = @{
     packageName    = 'subtitleedit'
     softwareName   = 'Subtitle Edit*'
     fileType       = 'exe'
-    url64bit       = 'https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta4/SubtitleEdit-Windows-x64-Setup.exe'
+    url64bit       = 'https://github.com/SubtitleEdit/subtitleedit/releases/download/v5.6.0-beta5/SubtitleEdit-Windows-x64-Setup.exe'
     silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
-    checksum64     = 'ae0a6e011a399512e6f13335ec30565e3249110880b1970f1238f300329ed1ac'
+    checksum64     = 'e4727cf2de8e7c78f9d6d8b4c2b54946b52cb85009c62c1d817743f17d2046b8'
     checksumType64 = 'sha256'
     validExitCodes = @(0)
 }
