@@ -6,11 +6,11 @@ $packageArgs = @{
     softwareName   = 'Stellarium *'
     fileType       = 'exe'
     # url            = ''
-    url64bit       = 'https://github.com/Stellarium/stellarium/releases/download/v26.3/stellarium-26.3-qt6-win64.exe'
+    url64bit       = 'https://github.com/Stellarium/stellarium/releases/download/v26.4/stellarium-26.4-qt6-win64.exe'
     silentArgs     = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-'
     # checksum       = ''
     # checksumType   = ''
-    checksum64     = '06d0444e02bca3ad9703e08a641270576c1df581088eb3e7549870887e039cd8'
+    checksum64     = 'b661d186240e343a458c3ab438a96677cf99544aa94355b2dfa59fe76f906686'
     checksumType64 = 'sha256'
     validExitCodes = @(0)
 }
