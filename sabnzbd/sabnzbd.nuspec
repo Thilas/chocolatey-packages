@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>sabnzbd</id>
-    <version>5.2.1-RC2</version>
+    <version>5.2.1</version>
     <title>SABnzbd</title>
     <authors>The SABnzbd-team</authors>
     <owners>Thilas</owners>
@@ -32,7 +32,7 @@ SABnzbd is an open-source cross-platform binary newsreader written in Python. It
     <summary>Free and easy binary newsreader</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/sabnzbd/sabnzbd/releases)
 
-Release Notes - SABnzbd 5.2.1 Release Candidate 2
+Release Notes - SABnzbd 5.2.1
 =========================================================
 
 This release of SABnzbd contains several major improvements to the
@@ -46,6 +46,9 @@ restrictions and the removal of some functionality for security reasons.
 * 7zip archives that only differed in extension could be deleted without being unpacked.
 * Deleting a `.par2` file from the queue could prevent a job from finishing.
 * Deleting files from a job could block Direct Unpack.
+* Downloads could stall or fail to load if SABnzbd was not shut down properly.
+* Server connections could stall if they were established very quickly.
+* Sorting could change the letter case of unrelated words in titles.
 * Sort RSS feeds by enabled status.
 * Firefox could show outdated values after reloading a Config page.
 * Resolve DNS rebinding vulnerability (GHSA-xjqv-pjjv-q6xg).
