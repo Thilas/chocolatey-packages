@@ -3,7 +3,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>unciv</id>
-    <version>5.0.11</version>
+    <version>5.0.12</version>
     <title>Unciv</title>
     <authors>yairm210</authors>
     <owners>Thilas</owners>
@@ -18,27 +18,21 @@ Build your civilization, research technologies, expand your cities and defeat yo
     <summary>Civ V remake for Android &amp; Desktop</summary>
     <releaseNotes><![CDATA[[Releases](https://github.com/yairm210/Unciv/releases)
 
-## 5.0.11
+## 5.0.12
 
-Civilopedia search splits 'main entry' from 'side mention'
+AI values buildings with '[stats] from each Trade Route' - By zaidazmi (new contributor!)
 
-Stats civilopedia entries contain also all global uniques relevant to them
+By Qualia-Li:
+- Match Civ V unit maintenance scaling constants 
+- Exclude impassable water and inaccessible ocean from Work Boat automation search
 
-Mod checker: Explicitly named base ruleset takes precedence over 'I guess this is audiovisual'
-
-Fix YuleGoat holiday not falling on the Sunday closest to November 30th - By amalsaidov (new contributor!)
-
-Show the missing-building city button in every language - By gavinwunz (new contributor!)
-
-Screen reader support, part 2: labels for the UI - By YuanchengLi2
-
-LLM fixes - By Qualia-Li 
+Fix city-screen construction description overflowing top in long-text languages - By centavodev (new contributor!)
 
 By SomeTroglodyte:
-- Prettify international projects tab
-- Show branch from mods, if not master or main 
-
-Change International Project (singular) to International Projects (plural) in Civilopedia subcategory title - By FoxFLANG]]></releaseNotes>
+- Improve readability of the contribution numbers on International Projects overview tab 
+- Allow right-click add to all for International Projects 
+- Fix misplaced WLTK fireworks when spying on a city 
+- Fix mod manager showing duplicate entries for the same mod]]></releaseNotes>
     <copyright>Copyright © yairm210</copyright>
     <tags>unciv foss 2D 4X civ civilization moddable</tags>
     <projectSourceUrl>https://github.com/yairm210/Unciv</projectSourceUrl>
